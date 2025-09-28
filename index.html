@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Attendance System — Login & Register</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 3D background canvas -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <div class="card-wrap">
+      <div class="card" id="card">
+        <!-- REGISTER (front) -->
+        <form id="registerForm" class="face front" novalidate>
+          <h2>Student Registration</h2>
+
+          <div class="input-group">
+            <label for="regName">Full Name</label>
+            <input id="regName" type="text" placeholder="Ex: Rahul Sharma" />
+            <small></small>
+          </div>
+
+          <div class="input-group">
+            <label for="regRoll">Roll Number</label>
+            <input id="regRoll" type="text" placeholder="Ex: 2019CS101" />
+            <small></small>
+          </div>
+
+          <div class="input-group">
+            <label for="regEmail">Email</label>
+            <input id="regEmail" type="email" placeholder="student@college.edu" />
+            <small></small>
+          </div>
+
+          <div class="input-group">
+            <label for="regDept">Department</label>
+            <select id="regDept">
+              <option value="">-- Select Department --</option>
+              <option value="CSE">CSE</option>
+              <option value="IT">IT</option>
+              <option value="ECE">ECE</option>
+              <option value="EEE">EEE</option>
+              <option value="MECH">MECH</option>
+              <option value="CIVIL">CIVIL</option>
+            </select>
+            <small></small>
+          </div>
+
+          <div class="input-group">
+            <label for="regPass">Password</label>
+            <input id="regPass" type="password" placeholder="Create a strong password" />
+            <small></small>
+          </div>
+
+          <div class="input-group">
+            <label for="regCPass">Confirm Password</label>
+            <input id="regCPass" type="password" placeholder="Confirm password" />
+            <small></small>
+          </div>
+
+          <button type="submit" class="btn">Register</button>
+          <p id="registerMessage" class="form-message" aria-live="polite"></p>
+
+          <p class="switch">Already registered? <button type="button" id="gotoLogin" class="link">Login</button></p>
+        </form>
+
+        <!-- LOGIN (back) -->
+        <form id="loginForm" class="face back" novalidate>
+          <h2>Student Login</h2>
+
+          <div class="input-group">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" placeholder="student@college.edu" />
+            <small></small>
+          </div>
+
+          <div class="input-group">
+            <label for="loginPass">Password</label>
+            <input id="loginPass" type="password" placeholder="Enter password" />
+            <small></small>
+          </div>
+
+          <button type="submit" class="btn">Login</button>
+          <p id="loginMessage" class="form-message" aria-live="polite"></p>
+
+          <p class="switch">New here? <button type="button" id="gotoRegister" class="link">Register</button></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Three.js (kept lightweight & compatible) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
